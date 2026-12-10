@@ -92,7 +92,7 @@
             <div class="bulk-header">Heads</div>
             <div class="bulk-header">Stitches</div>
             <div class="bulk-header">Repeats</div>
-            <div class="bulk-header">Clear</div>
+            <div class="bulk-header">Delete</div>
         </div>
 
         <div id="inputRowsContainer"></div>
@@ -215,7 +215,7 @@
             <input type="number" class="t-input" id="head_${i}" data-col="2" value="28">
             <input type="number" class="t-input" id="stitch_${i}" data-col="3" placeholder="Stitches">
             <input type="number" class="t-input" id="repeat_${i}" data-col="4" placeholder="Repeats">
-            <button type="button" onclick="clearRowInputs(${i})" style="background:#e74c3c; color:#fff; border:none; padding:8px 4px; border-radius:4px; cursor:pointer; font-weight:bold;">X</button>
+            <button type="button" onclick="removeInputRow(${i})" style="background:#e74c3c; color:#fff; border:none; padding:8px 4px; border-radius:4px; cursor:pointer; font-weight:bold;">X</button>
         `;
         container.appendChild(rowDiv);
         attachKeyboardNav(rowDiv);
@@ -225,6 +225,11 @@
         for (let k = 0; k < count; k++) {
             addRow();
         }
+    }
+
+    function removeInputRow(i) {
+        const el = document.getElementById(`row_wrapper_${i}`);
+        if (el) el.remove();
     }
 
     function attachKeyboardNav(rowDiv) {
