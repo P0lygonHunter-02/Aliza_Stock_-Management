@@ -19,18 +19,15 @@
             .grand-total-row td { background-color: #eee !important; color: #000 !important; }
         }
 
-        /* Install Banner */
         #installBanner { display: none; background: #0d47a1; color: white; padding: 12px; border-radius: 8px; margin-bottom: 15px; justify-content: space-between; align-items: center; }
         #installBtn { background: #ffca28; color: #000; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
 
-        /* Bulk Entry Box */
         .bulk-section { background: #e3f2fd; padding: 14px; border-radius: 8px; border: 2px solid #333; margin-bottom: 18px; }
         .bulk-row { display: grid; grid-template-columns: 1.7fr 1.2fr 0.7fr 1fr 1fr 0.7fr; gap: 6px; margin-bottom: 8px; align-items: center; }
         .bulk-header { font-weight: bold; background: #0288d1; color: white; padding: 8px 4px; text-align: center; border-radius: 4px; font-size: 12px; }
         
         input, select { padding: 8px; border: 2px solid #000; border-radius: 4px; font-size: 13px; width: 100%; box-sizing: border-box; background: #fff; font-weight: 600; }
         
-        /* Hide number spinners */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
@@ -39,7 +36,6 @@
         .btn-add-row { background: #0288d1; color: white; padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
         .add-all-btn { background: #2e7d32; color: white; padding: 13px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px; text-transform: uppercase; }
 
-        /* Action Buttons Stack */
         .action-stack { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
         .btn-pill-small { align-self: flex-start; background: #0288d1; color: white; border: none; padding: 10px 18px; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; }
         .btn-bar { width: 100%; padding: 14px; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; color: white; cursor: pointer; text-align: center; }
@@ -47,19 +43,16 @@
         .btn-load-saved { background: #00897b; }
         .btn-print-pdf { background: #0f172a; }
 
-        /* Active Sheet Info */
         .sheet-status { display: flex; justify-content: space-between; align-items: center; background: #fff3e0; border: 2px solid #ff9800; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-weight: bold; flex-wrap: wrap; gap: 8px; }
 
-        /* Table */
         .table-wrapper { overflow-x: auto; margin-top: 10px; }
         table { width: 100%; border-collapse: collapse; }
         th { background-color: #000; color: #fff; padding: 10px; border: 1px solid #fff; text-transform: uppercase; font-size: 12px; }
         td { padding: 9px; border: 1px solid #000; text-align: center; font-weight: bold; font-size: 13px; }
         .total-highlight { background: #ffff00; font-size: 15px; border: 2px solid #000 !important; }
         .grand-total-row { background: #000; color: #fff; }
-        .del-row-btn { background: #d32f2f; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
+        .del-row-btn { background: #d32f2f; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
 
-        /* Saved Modal */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 999; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
         .modal-box { background: white; width: 100%; max-width: 500px; border-radius: 12px; padding: 20px; border: 2px solid #000; max-height: 80vh; overflow-y: auto; }
         .saved-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 8px; background: #f9f9f9; }
@@ -68,7 +61,6 @@
 <body>
 
 <div class="container">
-    <!-- Install PWA Prompt -->
     <div id="installBanner" class="no-print">
         <span>📲 Isay Mobile App ki tarah install karein!</span>
         <button id="installBtn">Install App</button>
@@ -76,13 +68,11 @@
 
     <h1>Aliza Textiles - Tissue Data Sheet</h1>
 
-    <!-- Active Sheet Bar -->
     <div class="sheet-status no-print">
         <span id="currentSheetLabel">📄 Sheet: Unsaved Working Sheet</span>
         <button onclick="startNewSheet()" style="background:#d84315; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">+ New Blank Sheet</button>
     </div>
 
-    <!-- Dynamic Bulk Entry Box -->
     <div class="bulk-section no-print">
         <div style="font-weight: bold; margin-bottom: 8px; color: #0d47a1; font-size: 14px;">📝 Entries yahan fill karein (Up/Down Arrow se rows mein move karein):</div>
         
@@ -105,7 +95,6 @@
         <button class="add-all-btn" onclick="processBulkEntries()">🚀 CALCULATE & ADD TO SHEET</button>
     </div>
 
-    <!-- Action Buttons -->
     <div class="action-stack no-print">
         <button class="btn-pill-small" onclick="addBlankEntry()">+ Add blank entry</button>
         <button class="btn-bar btn-save-sheet" onclick="saveDateSheet()">Save Date Sheet</button>
@@ -113,7 +102,6 @@
         <button class="btn-bar btn-print-pdf" onclick="window.print()">Execute Print / PDF</button>
     </div>
 
-    <!-- Data Table -->
     <div class="table-wrapper">
         <table>
             <thead>
@@ -132,7 +120,6 @@
     </div>
 </div>
 
-<!-- Saved Modal -->
 <div id="savedModal" class="modal no-print">
     <div class="modal-box">
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:12px;">
@@ -215,7 +202,7 @@
             <input type="number" class="t-input" id="head_${i}" data-col="2" value="28">
             <input type="number" class="t-input" id="stitch_${i}" data-col="3" placeholder="Stitches">
             <input type="number" class="t-input" id="repeat_${i}" data-col="4" placeholder="Repeats">
-            <button type="button" onclick="removeInputRow(${i})" style="background:#e74c3c; color:#fff; border:none; padding:8px 4px; border-radius:4px; cursor:pointer; font-weight:bold;">X</button>
+            <button type="button" class="del-row-btn" onclick="removeInputRow(this)">X</button>
         `;
         container.appendChild(rowDiv);
         attachKeyboardNav(rowDiv);
@@ -227,9 +214,9 @@
         }
     }
 
-    function removeInputRow(i) {
-        const el = document.getElementById(`row_wrapper_${i}`);
-        if (el) el.remove();
+    function removeInputRow(btnEl) {
+        const rowDiv = btnEl.closest('.bulk-row');
+        if (rowDiv) rowDiv.remove();
     }
 
     function attachKeyboardNav(rowDiv) {
@@ -256,11 +243,15 @@
         });
     }
 
-    function clearRowInputs(i) {
-        document.getElementById(`date_${i}`).value = getTodayISO();
-        document.getElementById(`stitch_${i}`).value = '';
-        document.getElementById(`repeat_${i}`).value = '';
-        document.getElementById(`head_${i}`).value = '28';
+    function clearRowInputsByRow(rowDiv) {
+        const dateEl = rowDiv.querySelector('input[type="date"]');
+        const stitchEl = rowDiv.querySelector('input[id^="stitch_"]');
+        const repeatEl = rowDiv.querySelector('input[id^="repeat_"]');
+        const headEl = rowDiv.querySelector('input[id^="head_"]');
+        if (dateEl) dateEl.value = getTodayISO();
+        if (stitchEl) stitchEl.value = '';
+        if (repeatEl) repeatEl.value = '';
+        if (headEl) headEl.value = '28';
     }
 
     function processBulkEntries() {
@@ -268,21 +259,23 @@
         const allRows = document.querySelectorAll('#inputRowsContainer > div');
 
         allRows.forEach(row => {
-            const i = row.id.replace('row_wrapper_', '');
-            const stitchEl = document.getElementById(`stitch_${i}`);
-            const repeatEl = document.getElementById(`repeat_${i}`);
+            const stitchEl = row.querySelector('input[id^="stitch_"]');
+            const repeatEl = row.querySelector('input[id^="repeat_"]');
             
             if (stitchEl && repeatEl) {
                 const S = parseFloat(stitchEl.value);
                 const R = parseFloat(repeatEl.value);
                 
                 if (!isNaN(S) && !isNaN(R) && S > 0 && R > 0) {
-                    const rawDate = document.getElementById(`date_${i}`).value || getTodayISO();
+                    const dateEl = row.querySelector('input[type="date"]');
+                    const typeSelect = row.querySelector('select[id^="type_"]');
+                    const headEl = row.querySelector('input[id^="head_"]');
+
+                    const rawDate = (dateEl && dateEl.value) ? dateEl.value : getTodayISO();
                     const dayDateLabel = formatDayAndDate(rawDate);
-                    const typeSelect = document.getElementById(`type_${i}`);
                     const factor = parseFloat(typeSelect.value);
                     const typeName = typeSelect.options[typeSelect.selectedIndex].text.split(' (')[0];
-                    const H = parseFloat(document.getElementById(`head_${i}`).value) || 28;
+                    const H = parseFloat(headEl.value) || 28;
 
                     const finalRate = (S * factor / 1000) * H * R;
 
@@ -296,7 +289,7 @@
                         total: finalRate
                     });
                     addedCount++;
-                    clearRowInputs(i);
+                    clearRowInputsByRow(row);
                 }
             }
         });
@@ -421,7 +414,7 @@
                     <td>${item.stitch}</td>
                     <td>${item.repeats}</td>
                     <td class="total-highlight">${item.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td class="no-print"><button class="del-row-btn" onclick="deleteEntry(${index})">X</button></td>
+                    <td class="no-print"><button type="button" class="del-row-btn" onclick="deleteEntry(${index})">X</button></td>
                 </tr>
             `;
         });
