@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aliza-tissue-pwa-v3';
+const CACHE_NAME = 'aliza-tissue-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
